@@ -46,13 +46,23 @@ jobs:
       - name: Start Docker container
         run: docker run -d --name akintokun_oluwadamilola_coding_assignment14 -p 5575:5575 assignment14-portfolio
 
+      - name: Wait for production website
+        run: |
+          curl --fail --retry 15 --retry-all-errors --retry-delay 3 --connect-timeout 5 --max-time 10 http://127.0.0.1:5575/
+
       - name: Verify Docker production website
         run: |
-          curl --fail --retry 15 --retry-delay 2 --retry-connrefused http://localhost:5575/
-          curl --fail http://localhost:5575/work
-          curl --fail http://localhost:5575/skills
-          curl --fail http://localhost:5575/resources
-          curl --fail http://localhost:5575/setup
+          curl --fail http://127.0.0.1:5575/
+          curl --fail http://127.0.0.1:5575/work
+          curl --fail http://127.0.0.1:5575/skills
+          curl --fail http://127.0.0.1:5575/resources
+          curl --fail http://127.0.0.1:5575/setup
+
+      - name: Display Docker logs
+        if: failure()
+        run: |
+          docker ps -a
+          docker logs akintokun_oluwadamilola_coding_assignment14 || true
 
       - name: Stop Docker container
         if: always()
