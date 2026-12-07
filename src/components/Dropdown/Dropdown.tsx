@@ -1,3 +1,4 @@
+import type { ChangeEvent } from 'react';
 import styled from 'styled-components';
 import type { DropdownProps } from './Dropdown.types';
 
@@ -26,11 +27,16 @@ export const Dropdown = ({
   backgroundColor = '#e0f2fe',
   disabled = false,
   options = ['Apple', 'Banana', 'Orange'],
+  id,
+  value,
+  onChange,
 }: DropdownProps) => (
   <StyledDropdown
     data-testid="Dropdown"
+    id={id}
     disabled={disabled}
-
+    value={value}
+    onChange={(event: ChangeEvent<HTMLSelectElement>) => onChange?.(event.target.value)}
     $backgroundColor={backgroundColor}
     $disabled={disabled}
   >

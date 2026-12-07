@@ -1,15 +1,16 @@
 import { Card } from '../Card/Card';
+import { Img } from '../Img/Img';
 
 export default function ProjectCard({ project }) {
   return (
     <article className="project-card">
       <div className="project-image">
-        <img
+        <Img
           src={project.image}
           alt={`${project.title} application screenshot`}
           loading="lazy"
           onError={(event) => {
-            event.currentTarget.hidden = true;
+            event.currentTarget.style.display = 'none';
           }}
         />
 
@@ -28,7 +29,7 @@ export default function ProjectCard({ project }) {
         </div>
 
         <a className="project-link" href={project.link} target="_blank" rel="noopener noreferrer">
-          View GitHub Repository ↗
+          View GitHub Repository &rarr;
         </a>
       </div>
     </article>

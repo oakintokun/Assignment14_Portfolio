@@ -27,8 +27,10 @@ export const Img = ({
   disabled = false,
   src = 'https://placehold.co/400x240',
   alt = 'Sample image',
+  ...props
 }: ImgProps) => (
   <StyledImg
+    {...props}
     data-testid="Img"
     src={src}
     alt={alt}

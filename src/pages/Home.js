@@ -2,13 +2,14 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button/Button';
 import { Card } from '../components/Card/Card';
 import { Text } from '../components/Text/Text';
+import { HeroImage } from '../components/HeroImage/HeroImage';
 
 export default function Home() {
   const navigate = useNavigate();
 
   return (
     <main className="page-container">
-      <section className="hero">
+      <HeroImage className="hero" backgroundColor="transparent">
         <div className="hero-content">
           <span className="eyebrow">HELLO, I'M</span>
 
@@ -42,7 +43,7 @@ export default function Home() {
 
           <p className="location">Based in Winnipeg, Manitoba, Canada</p>
         </div>
-      </section>
+      </HeroImage>
 
       <section className="section">
         <span className="eyebrow">ABOUT ME</span>

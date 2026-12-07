@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { projects } from '../data/projects';
 import ProjectCard from '../components/ProjectCard/ProjectCard';
 import { Button } from '../components/Button/Button';
+import { Dropdown } from '../components/Dropdown/Dropdown';
+import { Label } from '../components/Label/Label';
+import { RadioButton } from '../components/RadioButton/RadioButton';
 
 const categories = ['All', 'Front-End', 'Full-Stack', 'DevOps'];
 
 export default function Work() {
   const [category, setCategory] = useState('All');
   const [search, setSearch] = useState('');
+  const [view, setView] = useState('grid');
 
   const filteredProjects = projects.filter((project) => {
     const matchesCategory = category === 'All' || project.category === category;
@@ -44,23 +48,44 @@ export default function Work() {
           onChange={(event) => setSearch(event.target.value)}
         />
 
-        <div className="filter-buttons">
-          {categories.map((item) => (
-            <Button
-              key={item}
-              text={item}
-              backgroundColor={category === item ? '#2563eb' : '#475569'}
-              onClick={() => setCategory(item)}
-            />
-          ))}
+        <div className="category-filter">
+          <Label text="Filter by Category" htmlFor="project-category" backgroundColor="#1e293b" />
+
+          <Dropdown
+            id="project-category"
+            options={categories}
+            value={category}
+            onChange={setCategory}
+            backgroundColor="#ffffff"
+          />
         </div>
       </div>
+
+      <fieldset className="view-controls">
+        <legend>Display Options</legend>
+
+        <RadioButton
+          name="project-view"
+          value="grid"
+          label="Grid View"
+          checked={view === 'grid'}
+          onChange={() => setView('grid')}
+        />
+
+        <RadioButton
+          name="project-view"
+          value="list"
+          label="List View"
+          checked={view === 'list'}
+          onChange={() => setView('list')}
+        />
+      </fieldset>
 
       <p className="results-count" aria-live="polite">
         Showing {filteredProjects.length} of {projects.length} projects
       </p>
 
-      <div className="project-grid">
+      <div className={view === 'grid' ? 'project-grid' : 'project-grid project-list'}>
         {filteredProjects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}

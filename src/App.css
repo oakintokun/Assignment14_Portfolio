@@ -666,3 +666,127 @@ a {
     font-size: 12px;
   }
 }
+
+.category-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.category-filter label {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.category-filter select {
+  min-width: 160px;
+}
+
+@media (max-width: 600px) {
+  .category-filter {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .category-filter select {
+    max-width: 100%;
+  }
+}
+
+/* Developer setup configuration table */
+
+.setup-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.setup-table-wrapper table {
+  min-width: 600px;
+  text-align: left;
+}
+
+.setup-table-caption {
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+.setup-table-wrapper th {
+  padding: 16px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.setup-table-wrapper td {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.setup-table-wrapper tbody td:first-child {
+  font-weight: 600;
+}
+
+.setup-table-wrapper tfoot td {
+  padding: 14px 16px;
+  font-weight: 600;
+  color: #475569;
+}
+
+@media (max-width: 600px) {
+  .setup-table-wrapper th {
+    padding: 12px;
+  }
+}
+
+.page-container .hero {
+  text-align: left;
+}
+
+/* Project display options */
+
+.view-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 16px;
+  margin: 20px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #475569;
+}
+
+.view-controls legend {
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.project-list {
+  grid-template-columns: 1fr;
+}
+
+.project-list .project-card {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.project-list .project-image {
+  height: 100%;
+  min-height: 200px;
+}
+
+@media (max-width: 768px) {
+  .project-list .project-card {
+    grid-template-columns: 1fr;
+  }
+}

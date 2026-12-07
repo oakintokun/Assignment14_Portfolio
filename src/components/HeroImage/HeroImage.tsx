@@ -11,9 +11,12 @@ const StyledHeroImage = styled.section<{
   background-size: cover;
   border-radius: 12px;
   box-sizing: border-box;
+
   background-color: ${({ $backgroundColor, $disabled }) =>
     $disabled ? '#cccccc' : $backgroundColor};
+
   color: ${({ $disabled }) => ($disabled ? '#666666' : '#111827')};
+
   cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'default')};
 
   @media (max-width: 600px) {
@@ -25,15 +28,18 @@ const StyledHeroImage = styled.section<{
 export const HeroImage = ({
   backgroundColor = '#e0f2fe',
   disabled = false,
-  title = 'Welcome to UI Garden',
+  title = 'Welcome to My Portfolio',
+  children,
+  className,
 }: HeroImageProps) => (
   <StyledHeroImage
     data-testid="HeroImage"
+    className={className}
     aria-disabled={disabled}
     aria-label="Hero image"
     $backgroundColor={backgroundColor}
     $disabled={disabled}
   >
-    {title}
+    {children ?? title}
   </StyledHeroImage>
 );
