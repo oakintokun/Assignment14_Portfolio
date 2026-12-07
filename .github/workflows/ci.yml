@@ -1,4 +1,4 @@
-name: Portfolio CI
+name: Portfolio CI/CD
 
 on:
   push:
@@ -14,10 +14,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: npm
@@ -39,3 +39,33 @@ jobs:
 
       - name: Build Storybook
         run: npm run build-storybook
+
+      - name: Build Docker production image
+        run: docker build -t assignment14-portfolio .
+
+      - name: Start Docker container
+        run: docker run -d --name akintokun_oluwadamilola_coding_assignment14 -p 5575:5575 assignment14-portfolio
+
+      - name: Verify Docker production website
+        run: |
+          curl --fail --retry 15 --retry-delay 2 --retry-connrefused http://localhost:5575/
+          curl --fail http://localhost:5575/work
+          curl --fail http://localhost:5575/skills
+          curl --fail http://localhost:5575/resources
+          curl --fail http://localhost:5575/setup
+
+      - name: Stop Docker container
+        if: always()
+        run: docker rm -f akintokun_oluwadamilola_coding_assignment14 || true
+
+      - name: Export Docker production image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker save assignment14-portfolio | gzip > assignment14-portfolio.tar.gz
+
+      - name: Upload Docker production artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: assignment14-docker-production
+          path: assignment14-portfolio.tar.gz
+          retention-days: 7
