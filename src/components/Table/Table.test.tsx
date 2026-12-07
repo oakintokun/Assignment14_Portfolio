@@ -1,17 +1,9 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { TableRow } from './TableRow';
+import { Table } from './Table';
 
-const renderComponent = (disabled = false) =>
-  render(
-    <table>
-      <tbody>
-        <TableRow disabled={disabled} />
-      </tbody>
-    </table>
-  );
+const renderComponent = (disabled = false) => render(<Table disabled={disabled} />);
 
-describe('TableRow Component', () => {
+describe('Table Component', () => {
   it('renders visibly', () => {
     renderComponent();
     expect(screen.getByTestId('test-component')).toBeVisible();
