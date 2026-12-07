@@ -1,20 +1,29 @@
-# Use Node.js version 24 as the base image for the application
+# Use Node.js 24 as the base image
 FROM node:24
 
-# Set the required working directory inside the Docker container
-WORKDIR /Akintokun_Oluwadamilola_site
+# Set the required working directory
+WORKDIR /akintokun_oluwadamilola_final_site
 
-# Copy package.json and package-lock.json into the working directory
+# Disable Husky hooks inside Docker
+ENV HUSKY=0
+
+# Copy dependency files
 COPY package*.json ./
 
-# Install all dependencies required by the React application
-RUN npm install
+# Install project dependencies
+RUN npm ci
 
-# Copy the remaining project files into the container
+# Copy the application files
 COPY . .
 
-# Expose port 3000, which is used by the React development server
-EXPOSE 3000
+# Create an optimized production build
+RUN npm run build
 
-# Start the React application when the container runs
-CMD ["npm", "start"]
+# Install a static production server
+RUN npm install -g serve@14
+
+# Expose the required application port
+EXPOSE 5575
+
+# Serve the production application
+CMD ["serve", "-s", "build", "-l", "5575"]

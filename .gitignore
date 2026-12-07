@@ -21,3 +21,13 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+*storybook.log
+
+# Storybook production build
+/storybook-static/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
